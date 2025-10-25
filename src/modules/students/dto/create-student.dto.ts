@@ -1,4 +1,4 @@
-import { IsString, IsEmail, IsOptional, IsEnum, IsDateString, IsInt } from 'class-validator';
+import { IsString, IsEmail, IsOptional, IsEnum, IsDateString } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export enum Gender {
@@ -8,15 +8,15 @@ export enum Gender {
 
 export class CreateStudentDto {
     @ApiProperty({
-        example: 'Abrorbek Karimov',
-        description: 'Talabaning to‘liq ismi',
+        example: 'Davronov Azizbek',
+        description: 'Talabaning to\'liq ismi',
     })
     @IsString()
     fullname: string;
 
     @ApiProperty({
-        example: 'abrorbek@example.com',
-        description: 'Talabaning email manzili (unique bo‘lishi kerak)',
+        example: 'azizbek.davronov@example.com',
+        description: 'Talabaning email manzili (unique bo\'lishi kerak)',
     })
     @IsEmail()
     email: string;
@@ -54,14 +54,14 @@ export class CreateStudentDto {
 
     @ApiPropertyOptional({
         example: '2002-06-15',
-        description: 'Tug‘ilgan sana (YYYY-MM-DD formatida)',
+        description: 'Tug\'ilgan sana (YYYY-MM-DD formatida)',
     })
     @IsOptional()
     @IsDateString()
     birthday?: Date;
 
     @ApiPropertyOptional({
-        example: 'active',
+        example: 'ACTIVE',
         description: 'Talabaning statusi',
     })
     @IsOptional()
@@ -69,16 +69,17 @@ export class CreateStudentDto {
     status?: string;
 
     @ApiPropertyOptional({
-        example: { hobby: 'Football', telegram: '@abrorbek' },
-        description: 'Qo‘shimcha ma’lumotlar (JSON formatda)',
+        example: { hobby: 'Football', telegram: '@davronov' },
+        description: 'Qo\'shimcha ma\'lumotlar (JSON formatda)',
     })
     @IsOptional()
     other_details?: any;
 
-    @ApiProperty({
-        example: 1,
-        description: 'Talaba tegishli filial (branch) ID raqami',
+    @ApiPropertyOptional({
+        example: 'Davronov Azizbek haqida qo\'shimcha izoh',
+        description: 'Talaba haqida qo\'shimcha tavsif',
     })
-    @IsInt()
-    branch_id: number;
+    @IsOptional()
+    @IsString()
+    description?: string;
 }

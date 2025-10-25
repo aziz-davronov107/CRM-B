@@ -1,8 +1,8 @@
 import { Controller, Get, Post, Body, Param, Delete, Patch } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { StudentGroupService } from './student-groups.service';
-import { CreateStudentGroupDto } from './dto/create-student-group.dto/create-student-group.dto';
-import { UpdateStudentGroupDto } from './dto/update-student-group.dto/update-student-group.dto';
+import { CreateStudentGroupDto } from './dto/create-student-group.dto';
+import { UpdateStudentGroupDto } from './dto/update-student-group.dto';
 
 
 @ApiTags('Student Groups')

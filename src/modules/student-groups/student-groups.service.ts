@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { CreateStudentGroupDto } from './dto/create-student-group.dto/create-student-group.dto';
-import { UpdateStudentGroupDto } from './dto/update-student-group.dto/update-student-group.dto';
+import { CreateStudentGroupDto } from './dto/create-student-group.dto';
+import { UpdateStudentGroupDto } from './dto/update-student-group.dto';
 import { PrismaService } from 'src/database/prisma.service';
 
 @Injectable()
@@ -8,17 +8,15 @@ export class StudentGroupService {
     constructor(private prisma: PrismaService) { }
 
     async create(dto: CreateStudentGroupDto) {
-        const { group_id, student_id, branch_id } = dto;
+        const { group_id, student_id } = dto;
 
-        const [group, student, branch] = await Promise.all([
+        const [group, student] = await Promise.all([
             this.prisma.group.findUnique({ where: { id: group_id } }),
             this.prisma.student.findUnique({ where: { id: student_id } }),
-            this.prisma.branch.findUnique({ where: { id: branch_id } }),
         ]);
 
         if (!group) throw new NotFoundException('Bunday guruh topilmadi');
         if (!student) throw new NotFoundException('Bunday talaba topilmadi');
-        if (!branch) throw new NotFoundException('Bunday filial topilmadi');
 
         return this.prisma.studentGroup.create({
             data: dto,
@@ -28,16 +26,10 @@ export class StudentGroupService {
                         course: true,
                         teacher: true,
                         branch: { include: { center: true } },
+                        room: true,
                     },
                 },
-                student: {
-                    include: {
-                        branch: { include: { center: true } },
-                    },
-                },
-                branch: {
-                    include: { center: true },
-                },
+                student: true,
             },
         });
     }
@@ -50,16 +42,10 @@ export class StudentGroupService {
                         course: true,
                         teacher: true,
                         branch: { include: { center: true } },
+                        room: true,
                     },
                 },
-                student: {
-                    include: {
-                        branch: { include: { center: true } },
-                    },
-                },
-                branch: {
-                    include: { center: true },
-                },
+                student: true,
             },
         });
     }
@@ -73,16 +59,10 @@ export class StudentGroupService {
                         course: true,
                         teacher: true,
                         branch: { include: { center: true } },
+                        room: true,
                     },
                 },
-                student: {
-                    include: {
-                        branch: { include: { center: true } },
-                    },
-                },
-                branch: {
-                    include: { center: true },
-                },
+                student: true,
             },
         });
 
@@ -103,16 +83,10 @@ export class StudentGroupService {
                         course: true,
                         teacher: true,
                         branch: { include: { center: true } },
+                        room: true,
                     },
                 },
-                student: {
-                    include: {
-                        branch: { include: { center: true } },
-                    },
-                },
-                branch: {
-                    include: { center: true },
-                },
+                student: true,
             },
         });
     }

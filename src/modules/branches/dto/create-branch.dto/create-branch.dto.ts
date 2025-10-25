@@ -3,7 +3,7 @@ import { BranchStatus } from '@prisma/client';
 import { IsEnum, IsInt, IsOptional, IsPhoneNumber, IsString } from 'class-validator';
 
 export class CreateBranchDto {
-    @ApiProperty({ example: 'Tashkent Central Branch', description: 'Filial nomi' })
+    @ApiProperty({ example: 'Davronov Azizbek Tashkent Branch', description: 'Filial nomi' })
     @IsString()
     name: string;
 

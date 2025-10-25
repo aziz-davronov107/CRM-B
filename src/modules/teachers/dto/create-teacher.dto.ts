@@ -8,8 +8,8 @@ export enum Gender {
 
 export class CreateTeacherDto {
     @ApiProperty({
-        example: 'Abrorbek Karimov',
-        description: 'Ustozning to‘liq ismi',
+        example: 'Davronov Azizbek',
+        description: 'Ustozning toliq ismi',
     })
     @IsString()
     fullname: string;
@@ -23,7 +23,7 @@ export class CreateTeacherDto {
     gender: Gender;
 
     @ApiPropertyOptional({
-        example: 'abror@example.com',
+        example: 'azizbek.davronov@example.com',
         description: 'Ustoz email manzili (ixtiyoriy)',
     })
     @IsOptional()
@@ -39,7 +39,7 @@ export class CreateTeacherDto {
     phone?: string;
 
     @ApiPropertyOptional({
-        example: 'https://cdn.site.com/teacher1.jpg',
+        example: 'https://cdn.site.com/azizbek.jpg',
         description: 'Ustoz rasmi URL (ixtiyoriy)',
     })
     @IsOptional()
@@ -48,13 +48,11 @@ export class CreateTeacherDto {
 
     @ApiPropertyOptional({
         example: '1998-03-25',
-        description: 'Tug‘ilgan sana (ixtiyoriy)',
+        description: 'Tugilgan sana (YYYY-MM-DD formatida)',
     })
-    @ApiPropertyOptional({ example: '1998-03-25' })
     @IsOptional()
-    @IsString()
-    birthday?: string;
-
+    @IsDateString()
+    birthday?: Date;
 
     @ApiProperty({
         example: 'securePassword123',
@@ -71,7 +69,7 @@ export class CreateTeacherDto {
     branch_id: number;
 
     @ApiPropertyOptional({
-        example: 50,
+        example: 0,
         description: 'Ustozning tangalari (ixtiyoriy)',
     })
     @IsOptional()
@@ -79,7 +77,7 @@ export class CreateTeacherDto {
     coin?: number;
 
     @ApiPropertyOptional({
-        example: 'active',
+        example: 'ACTIVE',
         description: 'Ustozning holati (ixtiyoriy)',
     })
     @IsOptional()
@@ -87,8 +85,8 @@ export class CreateTeacherDto {
     status?: string;
 
     @ApiPropertyOptional({
-        example: 'Matematika bo‘yicha yetakchi ustoz',
-        description: 'Ustoz haqida qo‘shimcha ma’lumot (ixtiyoriy)',
+        example: 'Matematika boyicha yetakchi ustoz Davronov Azizbek',
+        description: 'Ustoz haqida qoshimcha malumot (ixtiyoriy)',
     })
     @IsOptional()
     @IsString()

@@ -1,18 +1,13 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { PrismaService } from 'src/database/prisma.service';
-import { CreateStudentDto } from './dto/create-student.dto/create-student.dto';
-import { UpdateStudentDto } from './dto/update-student.dto/update-student.dto';
+import { CreateStudentDto } from './dto/create-student.dto';
+import { UpdateStudentDto } from './dto/update-student.dto';
 
 @Injectable()
 export class StudentsService {
   constructor(private prisma: PrismaService) { }
 
   async create(data: CreateStudentDto) {
-    const branch = await this.prisma.branch.findUnique({
-      where: { id: data.branch_id },
-    });
-    if (!branch) throw new BadRequestException('Bunday filial mavjud emas');
-
     return this.prisma.student.create({
       data: {
         fullname: data.fullname,
@@ -22,13 +17,23 @@ export class StudentsService {
         gender: data.gender,
         photo: data.photo,
         birthday: data.birthday ? new Date(data.birthday) : null,
-        status: data.status ?? 'active',
+        status: data.status ?? 'ACTIVE',
         other_details: data.other_details ?? {},
-        branch_id: data.branch_id,
+        description: data.description,
       },
       include: {
-        branch: { include: { center: true } },
-        studentGroups: true,
+        studentGroups: {
+          include: {
+            group: {
+              include: {
+                branch: true,
+                course: true,
+                room: true,
+                teacher: true,
+              }
+            }
+          }
+        },
       },
     });
   }
@@ -36,25 +41,45 @@ export class StudentsService {
   async findAll() {
     return this.prisma.student.findMany({
       include: {
-        branch: { include: { center: true } },
-        studentGroups: true,
+        studentGroups: {
+          include: {
+            group: {
+              include: {
+                branch: true,
+                course: true,
+                room: true,
+                teacher: true,
+              }
+            }
+          }
+        },
       },
     });
   }
 
-  async findOne(id: string) {
+  async findOne(id: number) {
     const student = await this.prisma.student.findUnique({
       where: { id },
       include: {
-        branch: { include: { center: true } },
-        studentGroups: true,
+        studentGroups: {
+          include: {
+            group: {
+              include: {
+                branch: true,
+                course: true,
+                room: true,
+                teacher: true,
+              }
+            }
+          }
+        },
       },
     });
     if (!student) throw new NotFoundException('Talaba topilmadi');
     return student;
   }
 
-  async update(id: string, data: UpdateStudentDto) {
+  async update(id: number, data: UpdateStudentDto) {
     console.log("UPDATE student:", id, data);
     try {
       const exist = await this.prisma.student.findUnique({ where: { id } });
@@ -74,8 +99,7 @@ export class StudentsService {
     }
   }
 
-
-  async remove(id: string) {
+  async remove(id: number) {
     const exist = await this.prisma.student.findUnique({ where: { id } });
     if (!exist) throw new NotFoundException('Talaba topilmadi');
 

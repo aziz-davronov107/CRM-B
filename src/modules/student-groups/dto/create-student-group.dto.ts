@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsInt, IsString } from 'class-validator';
+import { IsInt } from 'class-validator';
 
 export class CreateStudentGroupDto {
   @ApiProperty({
@@ -10,16 +10,9 @@ export class CreateStudentGroupDto {
   group_id: number;
 
   @ApiProperty({
-    example: '1',
-    description: 'Talaba (Student) UUID IDsi',
-  })
-  @IsString()
-  student_id: string;
-
-  @ApiProperty({
     example: 1,
-    description: 'Filial (Branch) ID raqami',
+    description: 'Talaba (Student) ID raqami',
   })
   @IsInt()
-  branch_id: number;
+  student_id: number;
 }

@@ -1,98 +1,185 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 🎓 Education Management System
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Ta'lim markazlari uchun to'liq boshqaruv tizimi - NestJS, Prisma, PostgreSQL asosida qurilgan.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## 🚀 Loyihani ishga tushirish
 
-## Description
-
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
-## Project setup
-
+### 1. Dependencies o'rnatish
 ```bash
-$ npm install
+npm install
 ```
 
-## Compile and run the project
-
-```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+### 2. Environment o'rnatish
+`.env` faylini yarating va database URL ni qo'shing:
+```env
+DATABASE_URL="postgresql://postgres:password@localhost:5432/imtihon_db?schema=public"
 ```
 
-## Run tests
-
+### 3. Database yaratish va migration qilish
 ```bash
-# unit tests
-$ npm run test
+# Database yaratish va schemani sync qilish
+npx prisma db push
 
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+# Default ma'lumotlarni yuklash (avtomatik 5 ta center va 4 ta branch)
+npm run seed
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
+### 4. Serverni ishga tushirish
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+# Development mode (tavsiya etiladi)
+npm run start:dev
+
+# Production mode
+npm run start:prod
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## 📚 API Documentation
 
-## Resources
+Server ishga tushgandan keyin:
+- **Server URL**: http://localhost:5000
+- **Swagger Documentation**: http://localhost:5000/api/docs
+- **API Documentation**: [API_DOCUMENTATION.md](./API_DOCUMENTATION.md)
 
-Check out a few resources that may come in handy when working with NestJS:
+## 🗂️ Database Structure
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+```
+Centers (Markazlar)
+├── Branches (Filiallar)
+│   ├── Rooms (Xonalar)
+│   ├── CourseCategories (Kurs kategoriyalari)
+│   ├── Courses (Kurslar)
+│   ├── Teachers (O'qituvchilar)
+│   └── Groups (Guruhlar)
+│
+Students (Talabalar)
+├── StudentGroups (Talaba-guruh bog'lanishlari)
+└── Attendances (Davomat)
+```
 
-## Support
+## 🛠️ Development Scripts
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```bash
+# Server
+npm run start:dev          # Development server (watch mode)
+npm run start:prod         # Production server
+npm run build             # Build qilish
 
-## Stay in touch
+# Database
+npm run seed              # Default ma'lumotlarni yuklash
+npm run db:seed           # Prisma seed
+npm run db:reset          # Database reset (barcha ma'lumotlar o'chadi!)
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+# Code Quality
+npm run lint              # ESLint
+npm run format            # Prettier
+npm test                  # Unit tests
+```
 
-## License
+## 📊 Default Ma'lumotlar (Seed)
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+`npm run seed` qilganda avtomatik quyidagi ma'lumotlar yuklanadi:
+
+### 🏢 Centers (5 ta):
+1. **IT Education Center Toshkent** - Chilonzor
+2. **Digital Academy Samarqand** - Registon
+3. **Tech School Namangan** - Mustaqillik
+4. **Code Institute Farg'ona** - Al-Xorazmiy
+5. **Programming Hub Andijon** - Bobur
+
+### 🏪 Branches (4 ta):
+1. **Chilonzor filiali** (Toshkent)
+2. **Yunusobod filiali** (Toshkent)
+3. **Markaziy filial** (Samarqand)
+4. **Asosiy filial** (Namangan)
+
+## 🔧 API Endpoints
+
+### Core Endpoints
+- `GET/POST/PATCH/DELETE /centers` - Markazlar
+- `GET/POST/PATCH/DELETE /branches` - Filiallar
+- `GET/POST/PATCH/DELETE /rooms` - Xonalar
+- `GET/POST/PUT/DELETE /course-categories` - Kurs kategoriyalari
+- `GET/POST/PUT/DELETE /courses` - Kurslar
+
+### User Management
+- `GET/POST/PATCH/DELETE /teachers` - O'qituvchilar
+- `GET/POST/PATCH/DELETE /students` - Talabalar
+- `GET/POST/PATCH/DELETE /groups` - Guruhlar
+- `GET/POST/PATCH/DELETE /student-groups` - Talaba-guruh bog'lanishlari
+
+### Attendance System
+- `GET/POST/PATCH/DELETE /attendances` - Davomat
+- `GET /attendances/stats/:studentGroupId` - Davomat statistikasi
+- `GET /attendances?studentGroupId=1` - Talaba guruh davomati
+- `GET /attendances?date=2025-10-24` - Kun bo'yicha davomat
+
+## 🗄️ Database Management
+
+```bash
+# Database ko'rish (GUI)
+npx prisma studio
+
+# Schema o'zgartirish
+npx prisma db push
+
+# Migration yaratish
+npx prisma migrate dev --name migration_name
+
+# Prisma client yangilash
+npx prisma generate
+```
+
+## 📋 Frontend Integration
+
+### Axios misollar:
+```javascript
+// Barcha markazlarni olish
+const centers = await axios.get('http://localhost:5000/centers');
+
+// Yangi talaba yaratish
+const student = await axios.post('http://localhost:5000/students', {
+  fullname: 'Davronov Azizbek',
+  email: 'azizbek@example.com',
+  password: 'password123',
+  phone: '+998901234567',
+  gender: 'MALE'
+});
+
+// Davomat yaratish
+const attendance = await axios.post('http://localhost:5000/attendances', {
+  student_group_id: 1,
+  date: '2025-10-24',
+  status: 'PRESENT'
+});
+```
+
+## 🎯 Features
+
+- ✅ **Centers & Branches** - Markazlar va filiallar boshqaruvi
+- ✅ **Course Management** - Kurslar va kategoriyalar
+- ✅ **User Management** - Talabalar va o'qituvchilar
+- ✅ **Group System** - Guruhlar va guruh tarkibi
+- ✅ **Attendance System** - To'liq davomat tizimi
+- ✅ **Statistics** - Davomat statistikasi
+- ✅ **Auto Seed** - Avtomatik default ma'lumotlar
+- ✅ **Swagger Docs** - To'liq API dokumentatsiyasi
+- ✅ **Type Safety** - TypeScript va Prisma validation
+
+## 🚀 Quick Start
+
+```bash
+# Clone va setup
+git clone <repo-url>
+cd imtihon-becand
+npm install
+
+# Database setup
+npx prisma db push
+npm run seed
+
+# Server run
+npm run start:dev
+```
+
+**Server**: http://localhost:5000  
+**Docs**: http://localhost:5000/api/docs

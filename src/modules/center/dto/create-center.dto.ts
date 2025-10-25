@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsOptional, IsPhoneNumber, IsString } from 'class-validator';
 
 export class CreateCenterDto {
-  @ApiProperty({ example: 'Main Education Center' })
+  @ApiProperty({ example: 'Davronov Azizbek Education Center' })
   @IsString()
   name: string;
 
@@ -21,7 +21,7 @@ export class CreateCenterDto {
   @IsPhoneNumber('UZ')
   phone?: string;
 
-  @ApiProperty({ example: 'info@center.uz', required: false })
+  @ApiProperty({ example: 'azizbek@davronov-center.uz', required: false })
   @IsOptional()
   @IsEmail()
   email?: string;

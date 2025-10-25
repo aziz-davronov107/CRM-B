@@ -28,15 +28,14 @@ model Branch {
   phone        String?
   status       BranchStatus
   center_id    Int?
-  center       Center?          @relation(fields: [center_id], references: [id])
+  center       Center?          @relation(fields: [center_id], references: [id], onDelete: Cascade)
   rooms        Room[]
-  users        User[]
   categories   CourseCategory[]
   courses      Course[]
   groups       Group[]
-  students     Student[]
   teachers     Teacher[]
-  StudentGroup StudentGroup[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
 }
 
 enum BranchStatus {
@@ -45,38 +44,24 @@ enum BranchStatus {
 }
 
 model Room {
-  id        Int     @id @default(autoincrement())
+  id        Int      @id @default(autoincrement())
   branch_id Int
   name      String
   capacity  Int
-  branch    Branch  @relation(fields: [branch_id], references: [id])
+  branch    Branch   @relation(fields: [branch_id], references: [id], onDelete: Cascade)
   groups    Group[]
-}
-
-model User {
-  id        Int      @id @default(autoincrement())
-  name      String
-  email     String   @unique
-  phone     String?
-  password  String
-  photo     String?
-  role      UserRole
-  branch_id Int
-  branch    Branch   @relation(fields: [branch_id], references: [id])
-}
-
-enum UserRole {
-  ADMIN
-  MANAGER
-  STAFF
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model CourseCategory {
   id        Int      @id @default(autoincrement())
   name      String
   branch_id Int
-  branch    Branch   @relation(fields: [branch_id], references: [id])
+  branch    Branch   @relation(fields: [branch_id], references: [id], onDelete: Cascade)
   courses   Course[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Course {
@@ -84,14 +69,16 @@ model Course {
   branch_id       Int
   category_id     Int
   name            String
-  status          String
+  status          String         @default("ACTIVE")
   price           Float
   duration_hours  Int?
   duration_months Int?
   description     String?
-  branch          Branch         @relation(fields: [branch_id], references: [id])
-  category        CourseCategory @relation(fields: [category_id], references: [id])
+  branch          Branch         @relation(fields: [branch_id], references: [id], onDelete: Cascade)
+  category        CourseCategory @relation(fields: [category_id], references: [id], onDelete: Cascade)
   groups          Group[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
 }
 
 model Group {
@@ -100,21 +87,23 @@ model Group {
   course_id     Int
   room_id       Int
   teacher_id    Int
-  status        String
+  status        String         @default("ACTIVE")
   days          String[]
   start_time    DateTime
   start_date    DateTime
   end_date      DateTime
   branch_id     Int
-  branch        Branch         @relation(fields: [branch_id], references: [id])
-  course        Course         @relation(fields: [course_id], references: [id])
-  room          Room           @relation(fields: [room_id], references: [id])
-  teacher       Teacher        @relation(fields: [teacher_id], references: [id])
+  branch        Branch         @relation(fields: [branch_id], references: [id], onDelete: Cascade)
+  course        Course         @relation(fields: [course_id], references: [id], onDelete: Cascade)
+  room          Room           @relation(fields: [room_id], references: [id], onDelete: Cascade)
+  teacher       Teacher        @relation(fields: [teacher_id], references: [id], onDelete: Cascade)
   studentGroups StudentGroup[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
 }
 
 model Student {
-  id            String         @id @default(uuid())
+  id            Int            @id @default(autoincrement())
   fullname      String
   email         String         @unique
   password      String
@@ -122,11 +111,11 @@ model Student {
   gender        Gender
   photo         String?
   birthday      DateTime?
-  status        String?
+  status        String?        @default("ACTIVE")
   other_details Json?
   description   String?
-  branch_id     Int
-  branch        Branch         @relation(fields: [branch_id], references: [id])
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
   studentGroups StudentGroup[]
 }
 
@@ -137,27 +126,52 @@ enum Gender {
 
 model Teacher {
   id          Int       @id @default(autoincrement())
-  phone       String?
-  email       String?   @unique
   fullname    String
+  email       String?   @unique
+  phone       String?
   gender      Gender
   photo       String?
   birthday    DateTime?
   password    String
   branch_id   Int
-  coin        Int?
-  status      String?
+  coin        Int?      @default(0)
+  status      String?   @default("ACTIVE")
   description String?
-  branch      Branch    @relation(fields: [branch_id], references: [id])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  branch      Branch    @relation(fields: [branch_id], references: [id], onDelete: Cascade)
   groups      Group[]
 }
 
 model StudentGroup {
-  id         Int     @id @default(autoincrement())
+  id         Int          @id @default(autoincrement())
   group_id   Int
-  student_id String
-  branch_id  Int
-  group      Group   @relation(fields: [group_id], references: [id])
-  student    Student @relation(fields: [student_id], references: [id])
-  branch     Branch  @relation(fields: [branch_id], references: [id])
+  student_id Int
+  group      Group        @relation(fields: [group_id], references: [id], onDelete: Cascade)
+  student    Student      @relation(fields: [student_id], references: [id], onDelete: Cascade)
+  attendances Attendance[]
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  @@unique([group_id, student_id])
+}
+
+model Attendance {
+  id               Int          @id @default(autoincrement())
+  student_group_id Int
+  date             DateTime
+  status           AttendanceStatus @default(ABSENT)
+  note             String?
+  studentGroup     StudentGroup @relation(fields: [student_group_id], references: [id], onDelete: Cascade)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@unique([student_group_id, date])
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  EXCUSED
 }
